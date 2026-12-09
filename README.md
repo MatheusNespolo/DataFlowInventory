@@ -309,7 +309,8 @@ O Arduino opera com **5 estados**:
 | Componente | Quantidade | Especificação |
 |-----------|-----------|---------------|
 | Esteira transportadora | 3 | BR Eletrônica 35cm, motor DC 3–6V |
-| Esteira transportadora (já com fonte e motor integrados) | 1 | BR Eletrônica 35cm, motor DC 3–6V # não necessita driver |
+| Esteira principal (acrílico, 55 cm) | 1 | Motor DC 3–6 V ligado direto na fonte de 5 V, sem driver |
+| Esteiras secundárias (MDF, 35 cm, BR Eletrônica) | 3 | A, B e C; motor DC 3–6 V via IRF520 |
 | Arduino Uno | 1 | Controlador principal |
 | ESP32 Dev Module | 1 | Gateway MQTT |
 | Driver IRF520 | 3 | Controle de 1 motor cada |
@@ -319,7 +320,8 @@ O Arduino opera com **5 estados**:
 | Roda separadora impressa em 3D | 1 | 3 compartimentos, no eixo do motor de passo |
 | Produtos transportados | 3 tipos (A, B, C) | Comprados prontos |
 | Botões | 4 | 3 solicitação + 1 reset (opcionais) |
-| Fonte 12V DC | 1 | Alimentação geral |
+| Fonte chaveada 5 V / 6 A | 1 | Motores das esteiras |
+| Fonte 12 V DC | 1 | Motor de passo da roda separadora (dedicada) |
 
 ### Alternativas Técnicas (Viáveis)
 
@@ -337,7 +339,7 @@ O Arduino opera com **5 estados**:
 | **Tensão** | 5–35V | Até 24V |
 | **Custo** | Mais alto | Mais baixo |
 
-**⚠️ Atenção**: Os motores das esteiras neste projeto operam em apenas um sentido, portanto a perda de reversão do IRF520 não impacta o funcionamento. É necessário 1 módulo IRF520 por esteira secundária (total de 3). A esteira principal é ligada diretamente na fonte 12 V e não utiliza driver.
+**⚠️ Atenção**: Os motores das esteiras neste projeto operam em apenas um sentido, portanto a perda de reversão do IRF520 não impacta o funcionamento. É necessário 1 módulo IRF520 por esteira secundária (total de 3). A esteira principal é ligada diretamente na fonte de 5 V e não utiliza driver.
 
 #### Opção B — Arduino Mega ao invés de Uno (com botões físicos)
 

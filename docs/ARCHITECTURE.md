@@ -32,6 +32,20 @@ Arduino Uno (FSM) ←→ ESP32 (Gateway MQTT) ←→ Broker ←→ Server Node.j
      └────────────── Simulador (Modo Offline) ─────────────────┘
 ```
 
+### 2.1.1 Por que dois microcontroladores
+
+A pergunta apareceu na banca (08/12/2026): por que um Arduino Uno **e** um ESP32, se o ESP32 sozinho tem pinos e processamento para tudo? A divisão é uma decisão de projeto, não uma sobra histórica:
+
+- **Controle isolado da rede.** O Uno roda o que precisa ser determinístico: a FSM, os sensores lidos por interrupção, o PWM dos motores e o watchdog de 2 s. O ESP32 cuida do Wi-Fi, do TLS e do MQTT, cujas reconexões levam segundos (o handshake TLS com o HiveMQ Cloud, por exemplo). Uma queda ou lentidão da rede não atrasa nem trava o controle das esteiras, e o Uno continua em estado seguro.
+- **Mesma tensão da bancada.** O Uno trabalha em 5 V, como os TCRT5000 e os módulos IRF520. O ESP32 é de 3,3 V: ligado direto à bancada, precisaria de adaptação de nível em todos os sinais, não só na serial.
+- **Memória.** Os 2 KB de RAM do ATmega328P não comportam a pilha Wi-Fi e TLS; o firmware atual já é limitado pelo CI a 65% de RAM.
+- **Padrão industrial.** É a separação controlador dedicado + gateway de borda da automação: quem controla não depende de quem comunica.
+- **Contrato substituível.** A serial em JSON (`type` como discriminador) é a fronteira entre os dois. Qualquer um dos lados pode ser trocado sem mexer no outro; o simulador é a prova, porque substitui o Uno e as esteiras inteiros.
+
+**O custo da escolha:** um segundo firmware para manter e testar, o divisor resistivo de 1 kΩ/2 kΩ na linha TX do Uno → RX2 do ESP32 e mais um ponto de falha na cadeia (por isso o LWT do gateway em `dataflow/status`).
+
+**Persistência do estoque (outra observação da banca):** o saldo vive só na RAM do Uno e volta a `ESTOQUE_INICIAL` (15 por tipo, [`config.h`](../arduino/data_flow_inventory/config.h)) a cada reinício; o retained de `dataflow/estoque` é sobrescrito no `setup()`. A gravação na EEPROM do Uno é trabalho futuro, no card [#38](https://github.com/MatheusNespolo/DataFlowInventory/issues/38).
+
 ### 2.2 Tópicos MQTT Principais
 
 | Tópico | Direção | Retained | QoS | Descrição |
@@ -143,7 +157,7 @@ flowchart LR
 - `motor_sem_avanco` — M1: o topo não liberou no prazo (motor travado, fraco ou peça presa no início)
 - `timeout` — M2: a peça saiu do topo e não chegou à junção no prazo
 - `peca_presa_saida` — M3: a junção continuou ocupada no fim da saída
-- `sem_energia` — os 6 sensores ficaram ocupados juntos por 500 ms, em qualquer estado: a fonte dos periféricos foi desligada (o Uno e o ESP32 seguem ligados pela USB, e os sensores sem alimentação leem "ocupado"). Os 3 topos ocupados são normais (estoque), mas as 3 junções ocupadas juntas não acontecem em operação. Durante uma entrega, uma junção de **outra** esteira ocupada adia a confirmação da passagem por até 1 s, para a queda não debitar o estoque; o limite evita que uma junção obstruída trave a entrega. É uma heurística: não percebe a queda só da fonte de 12 V dos motores (nesse caso sai `motor_sem_avanco`). Display: "ERRO: Energia / Verifique fonte"; dashboard: faixa de alerta. Melhoria contínua identificada na bancada da Semana 13 (card [#80](https://github.com/MatheusNespolo/DataFlowInventory/issues/80))
+- `sem_energia` — os 6 sensores ficaram ocupados juntos por 500 ms, em qualquer estado: a fonte dos periféricos foi desligada (o Uno e o ESP32 seguem ligados pela USB, e os sensores sem alimentação leem "ocupado"). Os 3 topos ocupados são normais (estoque), mas as 3 junções ocupadas juntas não acontecem em operação. Durante uma entrega, uma junção de **outra** esteira ocupada adia a confirmação da passagem por até 1 s, para a queda não debitar o estoque; o limite evita que uma junção obstruída trave a entrega. É uma heurística: não percebe a queda só da fonte de 5 V dos motores das esteiras (nesse caso sai `motor_sem_avanco`). Display: "ERRO: Energia / Verifique fonte"; dashboard: faixa de alerta. Melhoria contínua identificada na bancada da Semana 13 (card [#80](https://github.com/MatheusNespolo/DataFlowInventory/issues/80))
 
 **Rejeições (não mudam o estado):**
 - `peca_invalida` — formato diferente de `CMD:PECA:` + A, B ou C
@@ -192,7 +206,7 @@ As imagens abaixo são anteriores à v3.0 e não mostram os marcos; vale o diagr
 
 | Componente | Qtd | Arduino Pins | Alimentação |
 |-----------|-----|-------------|-------------|
-| Motor DC (esteiras) | 3 | PWM 9, 10, 11 | 12V (via IRF520) |
+| Motor DC (esteiras) | 3 | PWM 9, 10, 11 | 5V (fonte chaveada 5 V / 6 A, via IRF520) |
 | Sensor IR TCRT5000 | 6 | A0, A1, A2, A3, 2, 4 | 5V |
 | Display OLED 0,96" I2C (SSD1306, 128x64) | 1 | SDA/SCL (A4/A5) | 3,3–5V |
 | Motor de Passo 28BYJ-48 (Separador, versão de 12 V) | 1 | 5, 6, 7, 8 (ULN2003) | 12V (fonte dedicada) |

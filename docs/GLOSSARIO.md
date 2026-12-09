@@ -8,7 +8,7 @@ Termos usados no projeto, em ordem alfabética. Cada um vem com o papel que tem 
 
 **Gateway** — Ponte entre duas redes. O ESP32 faz esse papel: recebe o JSON do Arduino pela serial e o publica no MQTT pelo Wi-Fi, e leva os comandos do dashboard de volta ao Arduino.
 
-**IRF520** — Transistor (MOSFET) em módulo, usado como chave eletrônica. O pino do Arduino, de 5 V e pouca corrente, comanda o motor de 12 V da esteira; há um módulo por esteira secundária, e o PWM controla a velocidade.
+**IRF520** — Transistor (MOSFET) em módulo, usado como chave eletrônica. O pino do Arduino, de 5 V e pouca corrente, comanda o motor de 5 V da esteira; há um módulo por esteira secundária, e o PWM controla a velocidade.
 
 **LWT (Last Will and Testament)** — "Testamento" que o cliente MQTT deixa no broker ao conectar: se ele cair sem avisar, o broker publica a mensagem por ele. O ESP32 usa o LWT para o dashboard mostrar "gateway offline" assim que a conexão se perde.
 
