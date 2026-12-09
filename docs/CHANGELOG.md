@@ -25,6 +25,7 @@ Convenção de seções: `Adicionado`, `Alterado`, `Corrigido`, `Revertido`, `Re
 - **Artigo do repositório (09/12/2026, PR [#85](https://github.com/MatheusNespolo/DataFlowInventory/pull/85)):** [`artigo/Artigo_TCC_Data_Flow_Inventory.docx`](artigo/Artigo_TCC_Data_Flow_Inventory.docx), a partir da revisão dos orientadores, com a validação final, a tabela de custo (R$ 1 427,60, sem o argumento de baixo custo), as observações da banca e as pendências da revisão resolvidas. O `Projeto de pesquisa - Final.docx` fica como histórico
 - **Por que dois microcontroladores (09/12/2026, PR #85):** seção em [`ARCHITECTURE.md` §2.1.1](ARCHITECTURE.md#211-por-que-dois-microcontroladores), resposta à banca; persistência do estoque na EEPROM segue no card [#38](https://github.com/MatheusNespolo/DataFlowInventory/issues/38)
 - **Resultados e conclusão no README (09/12/2026, PR #85)**
+- **Site de apresentação (09/12/2026, repositório `dataflow-inventory-site`, branch `docs/conclusao-projeto`):** seção de resultados (validação final, montagem final, acerto da roda e tempos por esteira), persistência no CX9240 na arquitetura e 103 testes
 
 ### Alterado
 
