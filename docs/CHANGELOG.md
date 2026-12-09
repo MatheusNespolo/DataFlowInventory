@@ -21,7 +21,7 @@ Convenção de seções: `Adicionado`, `Alterado`, `Corrigido`, `Revertido`, `Re
 ### Adicionado
 
 - **Integração total com o CX9240 aprovada sem falhas (19/11/2026, card [#66](https://github.com/MatheusNespolo/DataFlowInventory/issues/66)):** sistema completo de ponta a ponta, com a roda realinhada ao neutro a cada ciclo. Ver [`testes/resultados.md`](testes/resultados.md) (I2)
-- **Validação final (19/11–08/12/2026):** após as guias laterais nas esteiras e a modificação da roda separadora, 200 ciclos com 87% das entregas confirmadas pelo sensor e tempos do pedido até a roda de A 8,58 ± 1,32 s, B 7,69 ± 0,39 s e C 5,43 ± 0,30 s (V1)
+- **Validação final (19/11–08/12/2026):** 200 ciclos, com guias laterais instaladas nas esteiras e a roda separadora modificada ao longo do período, com 87% das entregas confirmadas pelo sensor e tempos do pedido até a roda de A 8,58 ± 1,32 s, B 7,69 ± 0,39 s e C 5,43 ± 0,30 s (V1)
 - **Artigo do repositório (09/12/2026, PR [#85](https://github.com/MatheusNespolo/DataFlowInventory/pull/85)):** [`artigo/Artigo_TCC_Data_Flow_Inventory.docx`](artigo/Artigo_TCC_Data_Flow_Inventory.docx), a partir da revisão dos orientadores, com a validação final, a tabela de custo (R$ 1 427,60, sem o argumento de baixo custo), as observações da banca e as pendências da revisão resolvidas. O `Projeto de pesquisa - Final.docx` fica como histórico
 - **Por que dois microcontroladores (09/12/2026, PR #85):** seção em [`ARCHITECTURE.md` §2.1.1](ARCHITECTURE.md#211-por-que-dois-microcontroladores), resposta à banca; persistência do estoque na EEPROM segue no card [#38](https://github.com/MatheusNespolo/DataFlowInventory/issues/38)
 - **Resultados e conclusão no README (09/12/2026, PR #85)**

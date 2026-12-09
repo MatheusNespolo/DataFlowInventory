@@ -4,7 +4,7 @@
 
 > **Atualização de estado (18/11/2026):** em 17/11 a equipe **interrompeu a calibração e os testes com a roda separadora**. Com 7 RPM e 4076 passos por volta, o resultado foi **razoável**, mas a roda **deve ser ajustada ao neutro a cada volta**. O acabamento da elétrica, da base e dos cabos e o ajuste da passagem de A e C foram concluídos, e as esteiras foram retestadas (15 ciclos cada). Em **18/11 não há bancada de testes**: o dia fica para melhorias de acabamento. A **integração geral** fica para **19/11**, com foco total.
 
-> **Fechamento (09/12/2026):** a integração total com o CX9240 foi feita em **19/11** e **aprovada sem falhas**, com a roda realinhada ao neutro a cada ciclo. A calibração da roda não foi retomada nesta semana; depois de 19/11 a roda foi modificada e as esteiras ganharam guias laterais, antes da validação final (200 ciclos, 87%). Resultados em [`resultados.md`](../resultados.md). Semana encerrada.
+> **Fechamento (09/12/2026):** a integração total com o CX9240 foi feita em **19/11** e **aprovada sem falhas**, com a roda realinhada ao neutro a cada ciclo. A calibração da roda não foi retomada nesta semana; depois de 19/11, durante a validação final (200 ciclos, 87%), a roda foi modificada e as esteiras ganharam guias laterais. Resultados em [`resultados.md`](../resultados.md). Semana encerrada.
 
 | Item | Status (09/12/2026) | Origem |
 |---|---|---|

@@ -33,7 +33,7 @@ O projeto foi apresentado à banca em **08/12/2026**, com sucesso. Antes de volt
 |---|---|
 | Integração total I2 com o CX9240, 19/11/2026: **aprovada sem falhas**, homologada com zeramento/realinhamento manual da roda a cada ciclo | usuário; artigo revisado §5.3 |
 | Ajustes entre 19/11 e 08/12: **guias** nas esteiras (peças saíam do curso), **modificação da roda separadora**, nova tentativa de calibração do giro do motor de passo; código local e no GitHub | usuário |
-| **Validação final** (entre 19/11 e 08/12, após as guias): **200 ciclos, 87% entregas confirmadas pelo sensor**, a 6,25 cm/s em média; tempo do pedido **até a peça chegar à roda**; roda **não** entrou na contagem | apresentação (slides 18–19 e notas) + usuário |
+| **Validação final** (entre 19/11 e 08/12; guias instaladas durante ela, após as quedas na A): **200 ciclos, 87% entregas confirmadas pelo sensor**, a 6,25 cm/s em média; tempo do pedido **até a peça chegar à roda**; roda **não** entrou na contagem | apresentação (slides 18–19 e notas) + usuário |
 | Falhas (13%): peça caindo da esteira A (resolvido com a guia), sensor sem leitura, motor sem acionar (timeout → ERRO); nenhum débito sem confirmação física | apresentação, nota do slide 19 |
 | Tempos por esteira, 10 medidas (s): A 8,39 7,72 7,60 7,51 10,68 7,78 7,85 10,69 7,65 9,92 → **8,58 ± 1,32**; B 7,98 7,73 8,01 7,20 7,93 7,29 7,32 7,37 8,37 7,68 → **7,69 ± 0,39**; C 5,51 5,76 5,28 5,38 6,00 5,24 5,12 5,18 5,15 5,66 → **5,43 ± 0,30** (desvio amostral) | apresentação, slide 20 |
 | Montagem final (28/10–03/11): 30 entregas sem falha, 4,1–6,0 s do pedido ao **sensor da junção** | `resultados.md` (M2), artigo |
