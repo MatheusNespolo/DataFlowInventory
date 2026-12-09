@@ -67,6 +67,7 @@ Engenharia de Controle e Automação
 - [Diagrama Elétrico](#diagrama-elétrico)
 - [Materiais](#materiais)
 - [Como Rodar](#como-rodar)
+- [Resultados e conclusão](#resultados-e-conclusão)
 - [Próximos Passos](#próximos-passos)
 - [Equipe](#equipe)
 - [Contribuindo](#contribuindo)
@@ -84,7 +85,7 @@ O projeto se insere no setor de **Automação Industrial da Logística**, com fo
 - 🛒 E-commerce e gestão de estoque
 - 🔄 Sistemas de recebimento automático
 
-> 📄 Para o projeto completo, consulte `Projeto de pesquisa - Final.docx` na pasta `docs/artigo/`.
+> 📄 Para o trabalho completo, consulte o artigo [`docs/artigo/Artigo_TCC_Data_Flow_Inventory.docx`](docs/artigo/Artigo_TCC_Data_Flow_Inventory.docx).
 
 ## ⚡ Quick Start — Simulador
 
@@ -246,7 +247,8 @@ DataFlowInventory/
 │   ├── cards_comments/                    # Comentários dos cards de planejamento
 │   ├── grafana/                           # Dashboards versionados
 │   ├── artigo/
-│   │   └── Projeto de pesquisa - Final.docx   # Documentação acadêmica
+│   │   ├── Artigo_TCC_Data_Flow_Inventory.docx  # Artigo final (versão do repositório)
+│   │   └── Projeto de pesquisa - Final.docx   # Projeto de pesquisa (histórico)
 │   ├── fluxogramas/                       # Diagramas (FSM, ciclo do pedido, elétrico)
 │   └── testes/
 │       ├── plano_de_testes.md             # Como testar: tabela de testes e procedimentos (Serial → E2E)
@@ -309,7 +311,8 @@ O Arduino opera com **5 estados**:
 | Componente | Quantidade | Especificação |
 |-----------|-----------|---------------|
 | Esteira transportadora | 3 | BR Eletrônica 35cm, motor DC 3–6V |
-| Esteira transportadora (já com fonte e motor integrados) | 1 | BR Eletrônica 35cm, motor DC 3–6V # não necessita driver |
+| Esteira principal (acrílico, 55 cm) | 1 | Motor DC 3–6 V ligado direto na fonte de 5 V, sem driver |
+| Esteiras secundárias (MDF, 35 cm, BR Eletrônica) | 3 | A, B e C; motor DC 3–6 V via IRF520 |
 | Arduino Uno | 1 | Controlador principal |
 | ESP32 Dev Module | 1 | Gateway MQTT |
 | Driver IRF520 | 3 | Controle de 1 motor cada |
@@ -319,7 +322,8 @@ O Arduino opera com **5 estados**:
 | Roda separadora impressa em 3D | 1 | 3 compartimentos, no eixo do motor de passo |
 | Produtos transportados | 3 tipos (A, B, C) | Comprados prontos |
 | Botões | 4 | 3 solicitação + 1 reset (opcionais) |
-| Fonte 12V DC | 1 | Alimentação geral |
+| Fonte chaveada 5 V / 6 A | 1 | Motores das esteiras |
+| Fonte 12 V DC | 1 | Motor de passo da roda separadora (dedicada) |
 
 ### Alternativas Técnicas (Viáveis)
 
@@ -337,7 +341,7 @@ O Arduino opera com **5 estados**:
 | **Tensão** | 5–35V | Até 24V |
 | **Custo** | Mais alto | Mais baixo |
 
-**⚠️ Atenção**: Os motores das esteiras neste projeto operam em apenas um sentido, portanto a perda de reversão do IRF520 não impacta o funcionamento. É necessário 1 módulo IRF520 por esteira secundária (total de 3). A esteira principal é ligada diretamente na fonte 12 V e não utiliza driver.
+**⚠️ Atenção**: Os motores das esteiras neste projeto operam em apenas um sentido, portanto a perda de reversão do IRF520 não impacta o funcionamento. É necessário 1 módulo IRF520 por esteira secundária (total de 3). A esteira principal é ligada diretamente na fonte de 5 V e não utiliza driver.
 
 #### Opção B — Arduino Mega ao invés de Uno (com botões físicos)
 
@@ -449,9 +453,28 @@ npm start
 
 Abrir [http://localhost:3000](http://localhost:3000) no navegador.
 
+## Resultados e conclusão
+
+O projeto foi concluído e apresentado à banca em **08/12/2026**. Os números abaixo vêm dos [resultados de bancada](docs/testes/resultados.md) e do [artigo](docs/artigo/Artigo_TCC_Data_Flow_Inventory.docx).
+
+| Ensaio | Resultado |
+|---|---|
+| Montagem final (28/10–03/11) | 30 entregas sem falha (10 por esteira), de 4,1 a 6,0 s do pedido à junção, abaixo do prazo de 12,5 s |
+| Integração total com o CX9240 (19/11) | Aprovada sem falhas: pedido no navegador até a entrega, estoque no dashboard e registros no historiador SQLite |
+| Validação final (19/11–08/12) | 200 ciclos, **87%** das entregas confirmadas pelo sensor; nenhuma peça debitada sem confirmação física |
+| Tempo do pedido até a roda (10 ciclos por esteira) | A 8,58 ± 1,32 s · B 7,69 ± 0,39 s · C 5,43 ± 0,30 s |
+| Roda separadora (reteste R1, 17/11) | 73,3% de acerto do compartimento (33 de 45), com realinhamento ao neutro a cada volta |
+| Software | 103 testes da lógica do firmware no PC, E2E com Playwright e CI |
+| Custo dos materiais | R$ 1.427,60 (15 itens; o CX9240 é do laboratório) |
+
+**Conclusão:** a bancada reproduz o ciclo completo de um centro de distribuição (pedido, decisão, movimento e confirmação), a supervisão por marcos impede débito de estoque sem confirmação física, e o simulador, os testes e o CI permitem evoluir o sistema sem depender do hardware. A principal limitação é a precisão da roda separadora, que opera em malha aberta.
+
+**Observações da banca:** a persistência do estoque no próprio Arduino virou o card [#38](https://github.com/MatheusNespolo/DataFlowInventory/issues/38) (EEPROM); o uso de dois microcontroladores está justificado em [`ARCHITECTURE.md`](docs/ARCHITECTURE.md#211-por-que-dois-microcontroladores).
+
 ## Próximos Passos
 
-- **Estado e pendências da bancada:** [resultados de bancada](docs/testes/resultados.md) (fonte única) e o [roteiro da semana](docs/testes/roteiros/).
+- **Trabalhos futuros:** persistir o estoque na EEPROM do Uno ([#38](https://github.com/MatheusNespolo/DataFlowInventory/issues/38)); sensor de referência (home) na roda separadora; MOSFET de nível lógico no lugar do IRF520; identificação por RFID; ensaios de longa duração; pedidos com mais de uma peça.
+- **Estado da bancada:** [resultados de bancada](docs/testes/resultados.md) (fonte única).
 - **Planejamento:** o andamento de cada frente está no [GitHub Project](https://github.com/users/MatheusNespolo/projects/3), com os commits e PRs de evidência em cada card.
 - **Histórico de mudanças:** [`docs/CHANGELOG.md`](docs/CHANGELOG.md), organizado por marcos.
 - **Itens concluídos:** CI/CD, telemetria Prometheus/Grafana, broker HiveMQ Cloud E2E e historiador CX9240 possuem documentação de implementação/validação em [`docs/CI-CD.md`](docs/CI-CD.md), [`observability/README.md`](observability/README.md), [`docs/testes/resultados.md`](docs/testes/resultados.md) e [`docs/INTEGRATION_GUIDE.md`](docs/INTEGRATION_GUIDE.md).
@@ -489,7 +512,7 @@ MIT License — Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
 - ALKHATEEB et al. (2022) — Smart Warehouse Management System
 - TUBIS; ROHMAN (2023) — Intelligent Warehouse in Industry 4.0
 - HUSSEIN; MUHUDIN (2024) — IoT Based Warehouse Management System
-- Ver `docs/artigo/Projeto de pesquisa - Final.docx` para referências completas
+- Ver [`docs/artigo/Artigo_TCC_Data_Flow_Inventory.docx`](docs/artigo/Artigo_TCC_Data_Flow_Inventory.docx) para referências completas
 
 ---
 

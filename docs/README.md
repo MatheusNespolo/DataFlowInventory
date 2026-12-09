@@ -13,7 +13,7 @@ Cada informação tem **um** lugar. Os outros documentos apontam para ele com um
 | Parâmetros do firmware (pinos, PWM, kick, prazos) | `arduino/data_flow_inventory/config.h` | README, ARCHITECTURE (citar o nome do parâmetro, não o valor) |
 | Andamento de uma frente de trabalho | o card no [GitHub Project](https://github.com/users/MatheusNespolo/projects/3): comentário na issue; PR com `Closes #N` | arquivos em `docs/cards_comments/` |
 | Decisão técnica e funcionamento do sistema | [`ARCHITECTURE.md`](ARCHITECTURE.md) | — |
-| Projeto acadêmico | `artigo/Projeto de pesquisa - Final.docx` | — |
+| Artigo final | `artigo/Artigo_TCC_Data_Flow_Inventory.docx` (o `Projeto de pesquisa - Final.docx` fica como histórico) | — |
 
 ## Documentos
 
