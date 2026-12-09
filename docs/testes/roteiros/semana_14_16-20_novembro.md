@@ -4,7 +4,9 @@
 
 > **Atualização de estado (18/11/2026):** em 17/11 a equipe **interrompeu a calibração e os testes com a roda separadora**. Com 7 RPM e 4076 passos por volta, o resultado foi **razoável**, mas a roda **deve ser ajustada ao neutro a cada volta**. O acabamento da elétrica, da base e dos cabos e o ajuste da passagem de A e C foram concluídos, e as esteiras foram retestadas (15 ciclos cada). Em **18/11 não há bancada de testes**: o dia fica para melhorias de acabamento. A **integração geral** fica para **19/11**, com foco total.
 
-| Item | Status (18/11/2026) | Origem |
+> **Fechamento (09/12/2026):** a integração total com o CX9240 foi feita em **19/11** e **aprovada sem falhas**, com a roda realinhada ao neutro a cada ciclo. A calibração da roda não foi retomada nesta semana; depois de 19/11 a roda foi modificada e as esteiras ganharam guias laterais, antes da validação final (200 ciclos, 87%). Resultados em [`resultados.md`](../resultados.md). Semana encerrada.
+
+| Item | Status (09/12/2026) | Origem |
 |---|---|---|
 | Detecção da falta de energia dos periféricos (B4) | ✅ Testada (16/11) | card #80; quedas durante uma entrega sem registro separado |
 | Calibração do giro da roda separadora | ⚠️ Interrompida (17/11): resultado razoável, com ajuste ao neutro a cada volta | Bloco 1 abaixo |
@@ -12,7 +14,7 @@
 | Tempo do produto entre a junção e o fim da esteira principal | ✅ Marcado como feito (17/11); valor não registrado | transferido da Semana 13 |
 | Acabamento da elétrica, da base e dos cabos | ✅ Concluído (17/11); melhorias de acabamento em 18/11 | transferido da Semana 13 |
 | Reteste das esteiras depois do acabamento | ⚠️ Feito (17/11): 15 ciclos por esteira; o produto nem sempre cai no compartimento certo | Bloco 2 abaixo |
-| Integração total do projeto, com o CX9240 | ⬜ Prevista para 19/11 | transferido da Semana 13 (card [#66](https://github.com/MatheusNespolo/DataFlowInventory/issues/66)) |
+| Integração total do projeto, com o CX9240 | ✅ Aprovada sem falhas (19/11) | transferido da Semana 13 (card [#66](https://github.com/MatheusNespolo/DataFlowInventory/issues/66)) |
 
 ## Objetivos
 
@@ -27,8 +29,8 @@
 | **16/11 (seg.)** | Teste da falta de energia (B4); calibração da roda com 7 e 6 RPM. | Detecção conferida na bancada; RPM escolhido. | ✅ B4 testado · ⚠️ 7 RPM acerta a 1ª volta, mas a marca se afasta nas seguintes; 6 RPM fica muito fora |
 | **17/11 (ter.)** | Acabamentos e fechamento da calibração. | Acabamento concluído; volta fechando na marca 5 vezes seguidas. | ✅ Acabamento, ajuste de A e C e reteste (15 ciclos por esteira) · ⚠️ Calibração interrompida: resultado razoável, com ajuste ao neutro a cada volta |
 | **18/11 (qua.)** | Melhorias de acabamento. | — | Sem bancada de testes |
-| **19/11 (qui.)** | Integração geral do projeto, com o CX9240. | Evidência final em `resultados.md`. | ⬜ |
-| **20/11 (sex.)** | Reserva para o que ficar aberto na integração. | — | ⬜ |
+| **19/11 (qui.)** | Integração geral do projeto, com o CX9240. | Evidência final em `resultados.md`. | ✅ Integração total aprovada sem falhas |
+| **20/11 (sex.)** | Reserva para o que ficar aberto na integração. | — | Não foi necessária |
 
 > ⚠️ A ordem pode mudar conforme a disponibilidade da bancada. O que não for executado fica como **pendente**, sem presumir aprovação.
 
