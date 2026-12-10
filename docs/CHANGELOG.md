@@ -3,8 +3,10 @@
 Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
-e o projeto adota versionamento por marcos de bancada (ainda sem releases semânticas
-publicadas — o protótipo está em desenvolvimento ativo).
+e o projeto adota versionamento por marcos de bancada. A primeira release semântica,
+[`v1.0.0`](https://github.com/MatheusNespolo/DataFlowInventory/releases/tag/v1.0.0), marca a conclusão
+do projeto (Marco 9, banca em 08/12/2026); a partir dela, mudanças entram em `[Não publicado]` e saem em
+versões `vX.Y.Z`.
 
 Convenção de seções: `Adicionado`, `Alterado`, `Corrigido`, `Revertido`, `Removido`, `Segurança`, `Problemas Conhecidos` — cada uma aparece **uma vez** por marco.
 
@@ -13,6 +15,10 @@ Convenção de seções: `Adicionado`, `Alterado`, `Corrigido`, `Revertido`, `Re
 ---
 
 ## [Não publicado]
+
+### Adicionado
+
+- **Release `v1.0.0` (10/12/2026):** primeira release semântica, com o estado do projeto na conclusão (Marco 9)
 
 ---
 
@@ -32,9 +38,6 @@ Convenção de seções: `Adicionado`, `Alterado`, `Corrigido`, `Revertido`, `Re
 - **Apresentação à banca (08/12/2026):** projeto apresentado com sucesso; observações sobre a persistência do estoque no Arduino e o uso de dois microcontroladores
 - **Motores das esteiras em 5 V (09/12/2026, PR #85):** fonte chaveada de 5 V / 6 A; ARCHITECTURE, DEPLOYMENT, GLOSSÁRIO e README diziam 12 V. Esteira principal de acrílico (55 cm) e secundárias de MDF (35 cm) nos materiais
 - **Semana 14 encerrada (09/12/2026, PR #85):** roteiro fechado; teste 6 (HiveMQ Cloud) marcado como aprovado em 02/09 e 19/09, como já registrado no diário
-
-### Alterado
-
 - **Semana 13 encerrada e roteiro da Semana 14 (17/11/2026):** sem registro de bancada em 13/11; ajuste de A e C, ajuste fino da roda, acabamento e integração total transferidos para o [roteiro da Semana 14](testes/roteiros/semana_14_16-20_novembro.md). Ver [`testes/resultados.md`](testes/resultados.md)
 - **Falta de energia testada e calibração da roda (16–17/11/2026, `2a1f775`):** detecção da falta de energia (B4, card #80) testada na bancada. Roda separadora: com 7 RPM a primeira volta acerta todos os compartimentos, mas a marca se afasta nas voltas seguintes; com 6 RPM fica muito fora. Configuração em teste: 4096 passos por volta e 7 RPM; o roteiro da Semana 14 traz o teste do sentido do desvio e a fórmula do ajuste fino. Ver [`testes/resultados.md`](testes/resultados.md)
 - **Calibração da roda interrompida, acabamento e reteste (17–18/11/2026, `8ad2700`, `459184a`):** com 7 RPM e 4076 passos por volta, resultado razoável, mas a roda deve ser ajustada ao neutro a cada volta. Acabamento e ajuste da passagem de A e C concluídos; reteste com 15 ciclos por esteira (falhas: A 5, B 3, C 4, produto fora do compartimento certo). Sem bancada em 18/11; integração geral prevista para 19/11. Ver [`testes/resultados.md`](testes/resultados.md)
