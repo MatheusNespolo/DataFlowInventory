@@ -24,6 +24,10 @@ Convenção de seções: `Adicionado`, `Alterado`, `Corrigido`, `Revertido`, `Re
 
 - **CI (11/12/2026):** o ESLint e a varredura de segredos passavam sem verificar nada; agora rodam de verdade, e as actions foram atualizadas
 
+### Segurança
+
+- **Dependências npm (11/12/2026):** corrigidas as vulnerabilidades altas e moderadas (`ws`, `engine.io`, `body-parser`, `qs` e `ip-address`) do servidor, do simulador e dos testes
+
 ---
 
 ## [Marco 9] — Conclusão do projeto: integração total, validação final e banca (16/11–09/12/2026)
