@@ -20,6 +20,10 @@ Convenção de seções: `Adicionado`, `Alterado`, `Corrigido`, `Revertido`, `Re
 
 - **Release `v1.0.0` (10/12/2026):** primeira release semântica, com o estado do projeto na conclusão (Marco 9)
 
+### Corrigido
+
+- **CI (11/12/2026):** o ESLint e a varredura de segredos passavam sem verificar nada; agora rodam de verdade, e as actions foram atualizadas
+
 ---
 
 ## [Marco 9] — Conclusão do projeto: integração total, validação final e banca (16/11–09/12/2026)

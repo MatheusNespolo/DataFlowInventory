@@ -18,7 +18,7 @@ function suportaWebGL() {
   try {
     const c = document.createElement('canvas');
     return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
-  } catch (e) {
+  } catch {
     return false;
   }
 }
@@ -31,7 +31,7 @@ function init() {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  } catch (e) {
+  } catch {
     return; // contexto negado — mantém o SVG
   }
 

@@ -127,7 +127,7 @@ client.on('message', (topic, message) => {
     // Tenta exibir como JSON formatado (mais legível)
     const json = JSON.parse(msg);
     console.log('Payload:', JSON.stringify(json));
-  } catch (e) {
+  } catch {
     // Não é JSON — exibe o texto cru (útil para detectar mensagens malformadas)
     console.log(`Payload (não-JSON!): ${msg}`);
   }

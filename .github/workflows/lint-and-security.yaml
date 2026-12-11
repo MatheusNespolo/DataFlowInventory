@@ -6,42 +6,31 @@ on:
   pull_request:
     branches: [main, dev]
 
+permissions:
+  contents: read
+
 jobs:
   lint-javascript:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
-          cache-dependency-path: |
-            server/package-lock.json
-            simulator/package-lock.json
-            test/mqtt_probe/package-lock.json
+          cache-dependency-path: test/lint/package-lock.json
 
-      - name: Instalar dependências (server)
-        run: cd server && npm ci
-
-      - name: Instalar dependências (simulator)
-        run: cd simulator && npm ci
-
-      - name: Instalar dependências (mqtt_probe)
-        run: cd test/mqtt_probe && npm ci
-
-      - name: Lint JavaScript (server + simulator)
-        run: |
-          cd server && npx eslint . || echo "ESLint não configurado — pulando"
-          cd ../simulator && npx eslint . || echo "ESLint não configurado — pulando"
+      - name: ESLint (server, simulator, frontend e test)
+        run: cd test/lint && npm ci && npm run lint
 
   docs-links:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Verificar links e âncoras da documentação
         run: python3 scripts/verificar-links.py
@@ -49,23 +38,29 @@ jobs:
   secret-detection:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout código
-        uses: actions/checkout@v4
-
-      - name: TruffleHog Scan (detectar segredos)
-        uses: trufflesecurity/trufflehog@main
+      - name: Checkout código (histórico completo)
+        uses: actions/checkout@v7
         with:
-          path: ./
-          extra_args: --only-verified
+          fetch-depth: 0
+
+      - name: TruffleHog (segredos em todo o histórico)
+        # Falha se achar segredo válido, se der erro ou se não analisar nada (antes passava com 0 blocos).
+        run: |
+          set -o pipefail
+          docker run --rm -v "$PWD:/repo" ghcr.io/trufflesecurity/trufflehog:3.100.1 \
+            git file:///repo --results=verified --fail --fail-on-scan-errors --no-update --github-actions 2>&1 | tee trufflehog.log
+          blocos=$(grep -oP '"chunks": \K\d+' trufflehog.log | tail -1)
+          echo "Blocos analisados: ${blocos:-0}"
+          test "${blocos:-0}" -gt 0
 
   npm-audit:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
@@ -93,7 +88,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Arduino CLI
         uses: arduino/setup-arduino-cli@v2
@@ -101,7 +96,7 @@ jobs:
           version: '1.0.0'
 
       - name: Cache Arduino cores and libraries
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.arduino15
@@ -150,10 +145,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
@@ -179,7 +174,7 @@ jobs:
 
       - name: Publicar relatório do Playwright
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: test/frontend_smoke/playwright-report/
@@ -189,10 +184,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
@@ -212,7 +207,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Testes da lógica do firmware do Uno (g++ no PC)
         run: make -C test/firmware_uno test

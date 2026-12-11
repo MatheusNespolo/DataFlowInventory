@@ -1,5 +1,4 @@
 import { test, before, after } from 'node:test';
-import assert from 'node:assert/strict';
 import { iniciarBroker } from '../helpers/broker.mjs';
 import { iniciarServidor } from '../helpers/servidor.mjs';
 import { criarGateway } from '../helpers/gateway.mjs';

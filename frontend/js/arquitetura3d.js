@@ -36,7 +36,7 @@ function suportaWebGL() {
   try {
     const c = document.createElement('canvas');
     return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
-  } catch (e) {
+  } catch {
     return false;
   }
 }
@@ -106,7 +106,7 @@ export function construir3d({ palco, criarRotulo, semMovimento }) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  } catch (e) {
+  } catch {
     return null;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
