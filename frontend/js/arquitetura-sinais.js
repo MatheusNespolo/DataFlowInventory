@@ -81,7 +81,7 @@ export function criarColetor({
       } else {
         sinais.api = { tipo: 'erro' };
       }
-    } catch (e) {
+    } catch {
       sinais.api = { tipo: 'erro' };
     } finally {
       if (limite) clearTimeout(limite);

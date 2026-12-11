@@ -290,7 +290,7 @@ mqttClient.on('message', (topic, message) => {
 
   try {
     msgJson = JSON.parse(msgStr);
-  } catch (e) {
+  } catch {
     prom.mqttErro('json_invalido');
     console.warn(`[MQTT] Mensagem não-JSON no tópico ${topic}:`, msgStr);
     return;

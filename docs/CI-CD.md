@@ -27,17 +27,18 @@ Este documento descreve as pipelines de CI/CD implementadas para garantir qualid
 **Jobs:**
 
 #### 1. Linting JavaScript (ESLint)
-- **Alvo:** `server/` + `simulator/`
-- **Configuração:** `.eslintrc.json` (a criar se necessário)
-- **Falha em:** Erros críticos (não avisos)
+- **Alvo:** `server/`, `simulator/`, `frontend/` (exceto `vendor/`) e `test/`
+- **Configuração:** `test/lint/eslint.config.mjs` (regras recomendadas do ESLint)
+- **Falha em:** qualquer erro ou aviso. Até 11/12/2026 o job passava sem rodar o ESLint, porque faltava a configuração e a falha era ignorada
+- **Rodar localmente:** `cd test/lint && npm ci && npm run lint`
 
 #### 2. Secret Detection (truffleHog)
-- **Alvo:** Toda a árvore do repositório
+- **Alvo:** todo o histórico do repositório. Até 11/12/2026 o job passava sem analisar nada, porque o checkout trazia só o último commit
 - **Procura por:**
   - Padrões `.env` (MQTT_BROKER_URL com senha)
   - `secrets.h` com credenciais (Wi-Fi, MQTT)
   - AWS keys, API tokens, etc.
-- **Ação:** Bloqueia push se detectado
+- **Falha em:** segredo confirmado como válido, erro na varredura ou nenhum conteúdo analisado
 
 #### 3. Links da documentação (`docs-links`)
 - **O quê:** `scripts/verificar-links.py` confere todos os `.md` versionados: falha se um link relativo aponta para um arquivo inexistente ou para uma âncora (`#secao`) que não existe no destino, com o mesmo cálculo de âncora do GitHub. Links externos (http/https) não são verificados, porque dependem da rede
@@ -246,11 +247,12 @@ git commit --amend
 **Solução:**
 ```bash
 # Rodar localmente
-cd server
-npx eslint .
+cd test/lint
+npm ci
+npm run lint
 
 # Auto-fix (se possível)
-npx eslint . --fix
+npm run lint -- --fix
 ```
 
 ### 🔴 Erro: "Arduino compilation failed"

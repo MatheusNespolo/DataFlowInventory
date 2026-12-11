@@ -1,0 +1,15 @@
+{
+  "name": "dataflow-lint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ESLint do projeto (server, simulator, frontend e test)",
+  "type": "module",
+  "scripts": {
+    "lint": "cd ../.. && node test/lint/node_modules/eslint/bin/eslint.js --config test/lint/eslint.config.mjs --max-warnings=0 server simulator frontend test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
+}

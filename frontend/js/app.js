@@ -92,7 +92,6 @@ const els = {
 // ============================================================
 // ESTADO LOCAL DO DASHBOARD
 // ============================================================
-let historicoEventos = [];
 const MAX_HISTORICO = 30;
 
 // Eventos chegados com a vista #/status fechada (contador da tecla LOG).
@@ -584,8 +583,8 @@ function adicionarHistorico(evento, peca, tipo, scroll = true) {
   const agora = new Date();
   const hora = agora.toLocaleTimeString('pt-BR');
 
-  let msg = '';
-  let classe = '';
+  let msg;
+  let classe;
 
   switch (evento) {
     case 'pedido':
