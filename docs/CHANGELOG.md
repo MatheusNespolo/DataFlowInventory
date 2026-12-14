@@ -19,6 +19,7 @@ Convenção de seções: `Adicionado`, `Alterado`, `Corrigido`, `Revertido`, `Re
 ### Adicionado
 
 - **Release `v1.0.0` (10/12/2026):** primeira release semântica, com o estado do projeto na conclusão (Marco 9)
+- **Timeout de entrega no simulador (14/12/2026, issue [#36](https://github.com/MatheusNespolo/DataFlowInventory/issues/36)):** com `SIMULAR_FALHAS=true`, o evento `simular_timeout_na_entrega` leva a próxima entrega a ERRO `timeout` sem débito; E2E novo em `timeout.spec.mjs`
 
 ### Corrigido
 

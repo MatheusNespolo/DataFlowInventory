@@ -27,7 +27,7 @@ Abra [http://localhost:3000](http://localhost:3000).
 | Rejeição por falta de estoque (`peca_indisponivel`) | ✅ |
 | Rejeição por FSM ocupada (`ocupado`) | ✅ |
 | Rate limit por socket (`COMANDO_INTERVALO_MS`) | ✅ |
-| Timeout de entrega | ❌ (apenas no firmware real) |
+| Timeout de entrega (`timeout`) | ✅ só para testes: com `SIMULAR_FALHAS=true`, o evento Socket.IO `simular_timeout_na_entrega` faz a próxima entrega não chegar à junção; 1 s depois de a esteira ligar, ERRO `timeout` sem débito do estoque (no firmware, o prazo do marco M2 vem de `config.h`) |
 | Falta de energia dos periféricos (`sem_energia`) | ✅ só para testes: com `SIMULAR_FALHAS=true`, os eventos Socket.IO `simular_falta_energia` e `simular_energia_volta` simulam a queda e a volta da fonte, e `simular_falta_energia_na_entrega` arma a queda para o início da próxima entrega (os 6 sensores ocupados; ERRO depois de 500 ms, como no firmware) |
 
 ## Modo Beckhoff CX9240 (publicação MQTT opcional)

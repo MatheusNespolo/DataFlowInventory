@@ -42,7 +42,7 @@ export default defineConfig({
     {
       command: 'node ../../simulator/server.js',
       url: 'http://localhost:3100',
-      // SIMULAR_FALHAS: libera a queda de energia simulada (energia.spec.mjs).
+      // SIMULAR_FALHAS: libera a queda de energia (energia.spec.mjs) e o timeout de entrega (timeout.spec.mjs).
       env: { PORT: '3100', SIMULAR_FALHAS: 'true' },
       reuseExistingServer: false,
       timeout: 30_000,
