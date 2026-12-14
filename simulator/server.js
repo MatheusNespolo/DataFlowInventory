@@ -50,6 +50,12 @@ const COMANDO_INTERVALO_MS = parseInt(process.env.COMANDO_INTERVALO_MS, 10) || 5
 const ENERGIA_FALHA_MS = 500;
 const SIMULAR_FALHAS = process.env.SIMULAR_FALHAS === 'true';
 
+// Timeout de entrega (marco M2 do firmware, ERR_TIMEOUT): a peça não chega à junção no prazo
+// e o sistema vai para ERRO (timeout) sem debitar o estoque. Só para testes: com
+// SIMULAR_FALHAS=true, o evento simular_timeout_na_entrega faz a próxima entrega não ser
+// confirmada; o erro sai TIMEOUT_ENTREGA_MS depois de a esteira ligar.
+const TIMEOUT_ENTREGA_MS = 1000;
+
 // ============================================================
 // ESTADO SIMULADO (espelha a FSM do Arduino)
 // Os nomes de estado são idênticos aos publicados via MQTT
@@ -68,6 +74,7 @@ let sim = {
   timerEnergia:    null,
   entregaSuspensa: null,   // peça cuja entrega foi suspensa pela queda de energia
   quedaNaEntrega:  false,  // teste: derruba a energia quando a próxima entrega começar
+  timeoutNaEntrega: false, // teste: a próxima entrega não chega à junção (ERRO timeout)
 };
 
 const PECAS = ['A', 'B', 'C'];
@@ -249,7 +256,12 @@ function acionarEsteira(peca) {
   emitirStatus();
   emitirEsteiras();
 
-  sim.timerEntrega = setTimeout(() => confirmarEntrega(peca), DELAY_ENTREGA);
+  if (sim.timeoutNaEntrega) {
+    sim.timeoutNaEntrega = false;
+    sim.timerEntrega = setTimeout(() => timeoutEntrega(peca), TIMEOUT_ENTREGA_MS);
+  } else {
+    sim.timerEntrega = setTimeout(() => confirmarEntrega(peca), DELAY_ENTREGA);
+  }
   if (sim.quedaNaEntrega) {
     sim.quedaNaEntrega = false;
     faltaDeEnergia();
@@ -287,6 +299,17 @@ function confirmarEntrega(peca) {
   emitirEvento('entrega', peca);
 
   console.log(`[SIM] Estoque: A=${sim.estoque.pecaA} B=${sim.estoque.pecaB} C=${sim.estoque.pecaC}`);
+}
+
+// A peça não passou pela junção no prazo: ERRO timeout, esteiras paradas e estoque intacto.
+function timeoutEntrega(peca) {
+  console.log(`[SIM] ERRO — Timeout de entrega (${peca})`);
+  sim.timerEntrega = null;
+  sim.esteiras.secA = sim.esteiras.secB = sim.esteiras.secC = false;
+  sim.estado = 'ERRO';
+  emitirEvento('erro', peca, { tipo: 'timeout' });
+  emitirStatus();
+  emitirEsteiras();
 }
 
 // Fonte dos periféricos desligada: os 6 sensores ocupados; ERRO depois de ENERGIA_FALHA_MS.
@@ -418,6 +441,7 @@ io.on('connection', (socket) => {
     socket.on('simular_falta_energia', faltaDeEnergia);
     socket.on('simular_energia_volta', energiaVolta);
     socket.on('simular_falta_energia_na_entrega', () => { sim.quedaNaEntrega = true; });
+    socket.on('simular_timeout_na_entrega', () => { sim.timeoutNaEntrega = true; });
   }
 
   socket.on('disconnect', () => {
